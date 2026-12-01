@@ -314,25 +314,27 @@ export default function ReportsDetail() {
     <div className="flex h-screen overflow-hidden bg-[#f2f4f6] text-slate-900 antialiased">
       <AppSidebar activeItem="reports" ariaLabel="Reports Detail Navigation" />
 
-      <main className="relative ml-64 flex flex-1 flex-col overflow-hidden">
-        <header className="sticky top-0 z-20 flex h-16 items-center justify-between border-b border-slate-200/70 bg-white px-8">
-          <div>
+      <main className="relative min-w-0 lg:ml-64 flex flex-1 flex-col overflow-hidden">
+        <header className="sticky top-0 z-20 flex h-16 items-center justify-between gap-3 border-b border-slate-200/70 bg-white pl-16 pr-4 lg:px-8">
+          <div className="min-w-0">
             <p className="text-[10px] font-bold uppercase tracking-widest text-slate-500">Report Detail</p>
-            <h1 className="text-lg font-bold text-slate-900">{reportTitle}</h1>
+            <h1 className="truncate text-base font-bold text-slate-900 sm:text-lg">{reportTitle}</h1>
           </div>
-          <div className="flex items-center gap-3">
+          <div className="flex shrink-0 items-center gap-3">
             <button
               type="button"
               onClick={() => setIsAttachDrawerOpen(true)}
+              aria-label="Attach Related Events"
+              title="Attach Related Events"
               className="inline-flex items-center gap-1.5 rounded-md bg-blue-600 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-blue-700"
             >
-              <span className="material-symbols-outlined text-base">link</span>
-              Attach Related Events
+              <span className="material-symbols-outlined text-base" aria-hidden="true">link</span>
+              <span className="hidden sm:inline">Attach Related Events</span>
             </button>
 
           </div>
         </header>
-        <div className="flex-1 overflow-y-auto p-8 [&::-webkit-scrollbar]:hidden">
+        <div className="flex-1 overflow-y-auto p-4 lg:p-8 [&::-webkit-scrollbar]:hidden">
           {isLoading ? (
             <div className="rounded-xl border border-slate-200/70 bg-white p-8 text-sm text-slate-500">
               Loading report detail...

@@ -285,9 +285,9 @@ export default function NonAttributedReports() {
     <div className="flex h-screen overflow-hidden bg-[#f7f9fb] text-slate-900 antialiased">
       <AppSidebar activeItem="non-attributed-reports" ariaLabel="Non-Attributed Reports Navigation" />
 
-      <main className="relative ml-64 flex flex-1 flex-col overflow-hidden">
-        <header className="sticky top-0 z-20 flex h-16 items-center justify-between border-b border-slate-200/70 bg-white px-8">
-          <div className="relative w-full max-w-md">
+      <main className="relative min-w-0 lg:ml-64 flex flex-1 flex-col overflow-hidden">
+        <header className="sticky top-0 z-20 flex h-16 items-center justify-between border-b border-slate-200/70 bg-white gap-3 pl-16 pr-4 lg:px-8">
+          <div className="relative min-w-0 flex-1 sm:max-w-md">
             <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-sm text-slate-400">
               search
             </span>
@@ -302,14 +302,16 @@ export default function NonAttributedReports() {
           <button
             type="button"
             onClick={() => setIsUploadDrawerOpen(true)}
-            className="flex items-center gap-1.5 rounded-md bg-blue-700 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-blue-800"
+            aria-label="Upload Non Attributed Data"
+            title="Upload Non Attributed Data"
+            className="flex shrink-0 items-center gap-1.5 rounded-md bg-blue-700 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-blue-800"
           >
-            <span className="material-symbols-outlined text-base">upload</span>
-            Upload Non Attributed Data
+            <span className="material-symbols-outlined text-base" aria-hidden="true">upload</span>
+            <span className="hidden sm:inline">Upload Non Attributed Data</span>
           </button>
         </header>
 
-        <div className="flex-1 space-y-6 overflow-y-auto p-8">
+        <div className="flex-1 space-y-6 overflow-y-auto p-4 lg:p-8">
           <section className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
             {stats.map((item) => (
               <article key={item.label} className="rounded-xl border border-slate-200/70 bg-white p-5">
@@ -324,7 +326,7 @@ export default function NonAttributedReports() {
 
           <section className="rounded-xl border border-slate-200/70 bg-white p-4">
             <div className="flex flex-wrap items-end gap-4">
-              <label className="min-w-[180px] text-[10px] font-bold uppercase tracking-widest text-slate-500">
+              <label className="w-full sm:w-auto sm:min-w-[180px] text-[10px] font-bold uppercase tracking-widest text-slate-500">
                 Client
                 <select
                   value={draftFilters.client}
@@ -340,7 +342,7 @@ export default function NonAttributedReports() {
                 </select>
               </label>
 
-              <label className="min-w-[160px] text-[10px] font-bold uppercase tracking-widest text-slate-500">
+              <label className="w-full sm:w-auto sm:min-w-[160px] text-[10px] font-bold uppercase tracking-widest text-slate-500">
                 Report Status
                 <select
                   value={draftFilters.status}
@@ -355,7 +357,7 @@ export default function NonAttributedReports() {
                 </select>
               </label>
 
-              <label className="min-w-[220px] text-[10px] font-bold uppercase tracking-widest text-slate-500">
+              <label className="w-full sm:w-auto sm:min-w-[220px] text-[10px] font-bold uppercase tracking-widest text-slate-500">
                 Date Range
                 <div className="relative mt-1" ref={datePickerRef}>
                   <button

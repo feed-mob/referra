@@ -98,21 +98,23 @@ export default function NonAttributedReportsDetail() {
     <div className="flex h-screen overflow-hidden bg-[#f2f4f6] text-slate-900 antialiased">
       <AppSidebar activeItem="non-attributed-reports" ariaLabel="Non-Attributed Reports Detail Navigation" />
 
-      <main className="relative ml-64 flex flex-1 flex-col overflow-hidden">
-        <header className="sticky top-0 z-20 flex h-16 items-center justify-between border-b border-slate-200/70 bg-white px-8">
-          <div>
-            <p className="text-[10px] font-bold uppercase tracking-widest text-slate-500">Non-Attributed Report Detail</p>
-            <h1 className="text-lg font-bold text-slate-900">{reportId ? `Report #${reportId}` : 'Report Detail'}</h1>
+      <main className="relative min-w-0 lg:ml-64 flex flex-1 flex-col overflow-hidden">
+        <header className="sticky top-0 z-20 flex h-16 items-center justify-between gap-3 border-b border-slate-200/70 bg-white pl-16 pr-4 lg:px-8">
+          <div className="min-w-0">
+            <p className="truncate text-[10px] font-bold uppercase tracking-widest text-slate-500">Non-Attributed Report Detail</p>
+            <h1 className="truncate text-base font-bold text-slate-900 sm:text-lg">{reportId ? `Report #${reportId}` : 'Report Detail'}</h1>
           </div>
           <Link
             to="/non-attributed-reports"
-            className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-50"
+            aria-label="Back to Non-Attributed Reports"
+            title="Back to Non-Attributed Reports"
+            className="inline-flex shrink-0 items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-50"
           >
-            <span className="material-symbols-outlined text-base">arrow_back</span>
-            Back to Non-Attributed Reports
+            <span className="material-symbols-outlined text-base" aria-hidden="true">arrow_back</span>
+            <span className="hidden md:inline">Back to Non-Attributed Reports</span>
           </Link>
         </header>
-        <div className="flex-1 overflow-y-auto p-8 [&::-webkit-scrollbar]:hidden">
+        <div className="flex-1 overflow-y-auto p-4 lg:p-8 [&::-webkit-scrollbar]:hidden">
           {isLoading ? (
             <div className="rounded-xl border border-slate-200/70 bg-white p-8 text-sm text-slate-500">
               Loading non-attributed report detail...

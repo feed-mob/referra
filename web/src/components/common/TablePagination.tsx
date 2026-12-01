@@ -26,7 +26,7 @@ export function TablePagination({ summary, page, totalPages, onPageChange }: Tab
 
   if (!hasPagination) {
     return (
-      <div className="flex items-center justify-between border-t border-slate-100 bg-slate-50/30 px-6 py-4 text-xs font-medium text-slate-500">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 bg-slate-50/30 px-4 py-4 text-xs font-medium text-slate-500 sm:px-6">
         <span>{summary}</span>
       </div>
     );
@@ -37,9 +37,9 @@ export function TablePagination({ summary, page, totalPages, onPageChange }: Tab
   const canGoNext = page < totalPages;
 
   return (
-    <div className="flex items-center justify-between border-t border-slate-100 bg-slate-50/30 px-6 py-4 text-xs font-medium text-slate-500">
+    <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 bg-slate-50/30 px-4 py-4 text-xs font-medium text-slate-500 sm:px-6">
       <span>{summary}</span>
-      <div className="flex items-center gap-2">
+      <div className="flex flex-wrap items-center gap-2">
         <button
           type="button"
           disabled={!canGoPrev}

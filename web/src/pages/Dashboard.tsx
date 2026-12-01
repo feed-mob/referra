@@ -18,6 +18,7 @@ import {
   YAxis,
 } from 'recharts';
 import { AppSidebar } from '../components/common/AppSidebar';
+import { useMediaQuery } from '../hooks/useMediaQuery';
 import { TablePagination } from '../components/common/TablePagination';
 import { deliveryDashboardApi, type DeliveryDashboardResponse } from '../service/deliveryDashboard';
 import { buildDailyCsvRows, downloadCsv } from '../components/dashboard/dashboardCsv';
@@ -96,6 +97,7 @@ function MetricCard({ label, value, source, condition, icon, tone }: { label: st
 
 export default function Dashboard() {
   const [searchParams, setSearchParams] = useSearchParams();
+  const isWideScreen = useMediaQuery('(min-width: 640px)');
   const startDate = isValidDate(searchParams.get('startDate')) ? searchParams.get('startDate')! : (isValidDate(searchParams.get('date')) ? searchParams.get('date')! : currentUtcDate());
   const endDate = isValidDate(searchParams.get('endDate')) ? searchParams.get('endDate')! : startDate;
   const selectedDateLabel = useMemo(() => formatDateLabel(startDate, endDate), [endDate, startDate]);
@@ -231,22 +233,22 @@ export default function Dashboard() {
   const previousDateLabel = formatDateLabel(formatDateInput(previousDateValue), formatDateInput(previousDateEnd));
 
   return (
-    <div className="flex min-h-screen overflow-hidden bg-[#f7f9fb] text-slate-900 antialiased">
+    <div className="flex min-h-screen overflow-x-hidden bg-[#f7f9fb] text-slate-900 antialiased">
       <AppSidebar activeItem="dashboard" ariaLabel="Dashboard Navigation" />
       {refreshNotice ? <div role="status" className="fixed right-5 top-5 z-50 flex items-center gap-2 rounded-lg border border-blue-200 bg-white px-4 py-3 text-xs font-semibold text-slate-700 shadow-lg shadow-slate-900/10"><span className="material-symbols-outlined text-base text-blue-600">{refreshNotice === 'Refresh completed' ? 'check_circle' : 'sync'}</span>{refreshNotice}</div> : null}
-      <main className="relative ml-64 flex min-h-screen min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-20 flex min-h-16 flex-wrap items-center justify-between gap-3 border-b border-slate-200/70 bg-white px-8 py-3">
+      <main className="relative flex min-h-screen min-w-0 flex-1 flex-col lg:ml-64">
+        <header className="sticky top-0 z-20 flex min-h-16 flex-wrap items-center justify-between gap-3 border-b border-slate-200/70 bg-white py-3 pl-16 pr-4 lg:px-8">
           <div>
             <p className="text-[10px] font-bold uppercase tracking-[.18em] text-blue-700">Campaign intelligence</p>
-            <h1 className="text-xl font-bold tracking-tight text-slate-900">Delivery Overview</h1>
+            <h1 className="text-lg font-bold tracking-tight text-slate-900 sm:text-xl">Delivery Overview</h1>
           </div>
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-2 sm:gap-3">
             <span className="hidden text-xs text-slate-400 md:inline">Updated {lastUpdated ? `${formatUtcTime(lastUpdated)} UTC` : '—'}</span>
             <button type="button" onClick={() => setAutoRefresh((value) => !value)} className={`flex items-center gap-2 rounded-lg border px-3 py-2 text-xs font-semibold transition ${autoRefresh ? 'border-emerald-200 bg-emerald-50 text-emerald-700' : 'border-slate-200 bg-white text-slate-500'}`}>
-              <span className={`h-1.5 w-1.5 rounded-full ${autoRefresh ? 'bg-emerald-500' : 'bg-slate-300'}`} /> Auto refresh {autoRefresh ? 'on' : 'off'}
+              <span className={`h-1.5 w-1.5 rounded-full ${autoRefresh ? 'bg-emerald-500' : 'bg-slate-300'}`} /> <span className="hidden sm:inline">Auto refresh</span> {autoRefresh ? 'on' : 'off'}
             </button>
             <div className="relative flex items-center gap-2" ref={refreshPickerRef}>
-              <button type="button" onClick={() => setIsRefreshPickerOpen((value) => !value)} disabled={isRefreshing} title="Choose a date to refresh" aria-label="Choose a date to refresh" className="flex items-center gap-2 rounded-lg bg-blue-700 px-3 py-2 text-xs font-semibold text-white transition hover:bg-blue-800 disabled:opacity-60"><span className="material-symbols-outlined text-sm">{isRefreshing ? 'progress_activity' : 'refresh'}</span>Refresh selected date</button>
+              <button type="button" onClick={() => setIsRefreshPickerOpen((value) => !value)} disabled={isRefreshing} title="Choose a date to refresh" aria-label="Choose a date to refresh" className="flex items-center gap-2 rounded-lg bg-blue-700 px-3 py-2 text-xs font-semibold text-white transition hover:bg-blue-800 disabled:opacity-60"><span className="material-symbols-outlined text-sm">{isRefreshing ? 'progress_activity' : 'refresh'}</span><span className="hidden sm:inline">Refresh selected date</span></button>
               {isRefreshPickerOpen ? <div className="absolute right-0 top-11 z-30 w-56 rounded-xl border border-slate-200 bg-white p-3 shadow-xl">
                 <label className="text-[10px] font-bold uppercase tracking-wide text-slate-500">Date to refresh</label>
                 <input type="date" value={refreshDate} max={currentUtcDate()} onChange={(event) => setRefreshDate(event.target.value)} className="mt-2 w-full rounded-md border border-slate-200 px-2 py-1.5 text-xs font-semibold text-slate-800" />
@@ -256,7 +258,7 @@ export default function Dashboard() {
           </div>
         </header>
 
-        <div className="flex-1 space-y-6 overflow-y-auto p-8">
+        <div className="flex-1 space-y-6 overflow-y-auto p-4 lg:p-8">
           <section className="flex flex-wrap items-end justify-between gap-4">
             <div><p className="mt-1 text-sm text-slate-500">Aggregated from impression, install and bidding streams.</p>{loadError ? <p className="mt-2 text-xs font-semibold text-rose-600">Athena unavailable: {loadError}</p> : dashboard ? <p className="mt-2 text-xs font-semibold text-emerald-600">Live Athena data · {dashboard.lastUpdated ? `${formatUtcDateTime(dashboard.lastUpdated)} UTC` : 'waiting for first aggregation'}</p> : <p className="mt-2 text-xs font-semibold text-amber-600">Loading Athena aggregates…</p>}</div>
             <div className="flex flex-wrap items-center gap-2">
@@ -264,9 +266,9 @@ export default function Dashboard() {
               <label className="flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-600 shadow-sm"><span>Strategy</span><select value={selectedFilterIdParam ?? ''} onChange={(event) => { const next: { startDate: string; endDate: string; filterId?: string } = { startDate, endDate }; if (event.target.value) next.filterId = event.target.value; setSearchParams(next, { replace: true }); }} className="border-0 bg-transparent p-0 pr-5 text-xs font-semibold text-slate-800 outline-none focus:ring-0"><option value="">Select a Strategy</option>{(dashboard?.filters ?? []).map((id) => <option key={id} value={id}>{dashboard?.filterLabels?.[id] ?? `Click URL ${id}`}</option>)}</select></label>
               {selectedFilterId !== undefined ? <label className="flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-600 shadow-sm"><span>Line Item</span><select value={selectedLineItemIdParam ?? ''} onChange={(event) => { const next: { startDate: string; endDate: string; filterId?: string; lineItemId?: string } = { startDate, endDate, filterId: selectedFilterIdParam || undefined }; if (event.target.value) next.lineItemId = event.target.value; setSearchParams(next, { replace: true }); }} className="max-w-52 border-0 bg-transparent p-0 pr-5 text-xs font-semibold text-slate-800 outline-none focus:ring-0"><option value="">All Line Items</option>{(dashboard?.lineItems ?? []).map((item) => <option key={item.id} value={item.id}>{item.label}</option>)}</select></label> : null}
               <div className="relative" ref={datePickerRef}>
-                <button type="button" onClick={() => { setIsDatePickerOpen((value) => { if (!value) { setDraftDateRange(undefined); dateRangeStartRef.current = false; } return !value; }); }} className="flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-600 shadow-sm"><span className="material-symbols-outlined text-sm">calendar_today</span><span>Date: {selectedDateLabel}</span><span className="material-symbols-outlined text-sm">{isDatePickerOpen ? 'expand_less' : 'expand_more'}</span></button>
-                {isDatePickerOpen ? <div className="absolute right-0 top-10 z-30 rounded-xl border border-slate-200 bg-white p-3 shadow-xl">
-                  <DayPicker mode="range" numberOfMonths={2} selected={draftDateRange} disabled={{ after: new Date() }} onSelect={(range: DateRange | undefined) => {
+                <button type="button" onClick={() => { setIsDatePickerOpen((value) => { if (!value) { setDraftDateRange(undefined); dateRangeStartRef.current = false; } return !value; }); }} className="flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-600 shadow-sm"><span className="material-symbols-outlined text-sm">calendar_today</span><span className="truncate">Date: {selectedDateLabel}</span><span className="material-symbols-outlined text-sm">{isDatePickerOpen ? 'expand_less' : 'expand_more'}</span></button>
+                {isDatePickerOpen ? <div className="absolute left-0 top-10 z-30 max-w-[calc(100vw-2rem)] overflow-x-auto rounded-xl border border-slate-200 bg-white p-3 shadow-xl sm:left-auto sm:right-0">
+                  <DayPicker mode="range" numberOfMonths={isWideScreen ? 2 : 1} selected={draftDateRange} disabled={{ after: new Date() }} onSelect={(range: DateRange | undefined) => {
                     if (!dateRangeStartRef.current && range?.from) {
                       dateRangeStartRef.current = true;
                       setDraftDateRange({ from: range.from, to: undefined });

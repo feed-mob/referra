@@ -105,13 +105,13 @@ export default function ManualAttributedDetail() {
   return (
     <div className="flex h-screen overflow-hidden bg-[#f7f9fb] text-slate-900 antialiased">
       <AppSidebar activeItem="manual-attributed" ariaLabel="Manual Attribution Navigation" />
-      <main className="relative ml-64 flex flex-1 flex-col overflow-hidden">
-        <header className="sticky top-0 z-20 flex h-16 items-center justify-between border-b border-slate-200/70 bg-white px-8">
-          <div>
+      <main className="relative min-w-0 lg:ml-64 flex flex-1 flex-col overflow-hidden">
+        <header className="sticky top-0 z-20 flex h-16 items-center justify-between gap-3 border-b border-slate-200/70 bg-white pl-16 pr-4 lg:px-8">
+          <div className="min-w-0">
             <p className="text-[10px] font-bold uppercase tracking-widest text-slate-500">Manual Attribution Job</p>
-            <h1 className="text-base font-bold text-slate-900">{job?.name || decodedJobId}</h1>
+            <h1 className="truncate text-base font-bold text-slate-900">{job?.name || decodedJobId}</h1>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-2">
             <Link to="/manual-attribution/attributed" className="rounded bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-200">
               Back to List
             </Link>
@@ -126,7 +126,7 @@ export default function ManualAttributedDetail() {
           </div>
         </header>
 
-        <div className="flex-1 space-y-6 overflow-y-auto p-8">
+        <div className="flex-1 space-y-6 overflow-y-auto p-4 lg:p-8">
           {isLoading ? <div className="text-sm text-slate-500">Loading job detail...</div> : null}
           {error ? <div className="text-sm text-red-600">{error}</div> : null}
 

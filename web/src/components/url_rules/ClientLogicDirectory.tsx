@@ -53,8 +53,8 @@ export function ClientLogicDirectory({
         </button>
       </div>
 
-      <div className="overflow-hidden rounded-xl bg-white shadow-[0_8px_30px_rgb(0,0,0,0.04)]">
-        <table className="w-full border-collapse text-left">
+      <div className="overflow-x-auto rounded-xl bg-white shadow-[0_8px_30px_rgb(0,0,0,0.04)]">
+        <table className="w-full min-w-[720px] border-collapse text-left">
           <thead>
             <tr className="border-b border-slate-200 bg-slate-100/70 text-slate-500">
               <th className="px-6 py-4 text-[10px] font-bold uppercase tracking-widest">Client Name</th>

@@ -210,9 +210,9 @@ export default function ManualAttributed() {
   return (
     <div className="flex h-screen overflow-hidden bg-[#f7f9fb] text-slate-900 antialiased">
       <AppSidebar activeItem="manual-attributed" ariaLabel="Manual Attribution Navigation" />
-      <main className="relative ml-64 flex flex-1 flex-col overflow-hidden">
-        <header className="sticky top-0 z-20 flex h-16 items-center justify-between border-b border-slate-200/70 bg-white px-8">
-          <div className="relative w-full max-w-md">
+      <main className="relative min-w-0 lg:ml-64 flex flex-1 flex-col overflow-hidden">
+        <header className="sticky top-0 z-20 flex h-16 items-center justify-between border-b border-slate-200/70 bg-white gap-3 pl-16 pr-4 lg:px-8">
+          <div className="relative min-w-0 flex-1 sm:max-w-md">
             <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-sm text-slate-400">search</span>
             <input
               type="text"
@@ -225,17 +225,19 @@ export default function ManualAttributed() {
           <button
             type="button"
             onClick={handleOpenCreate}
-            className="flex items-center gap-1.5 rounded-md bg-blue-700 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-blue-800"
+            aria-label="New Manual Query"
+            title="New Manual Query"
+            className="flex shrink-0 items-center gap-1.5 rounded-md bg-blue-700 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-blue-800"
           >
-            <span className="material-symbols-outlined text-base">add</span>
-            New Manual Query
+            <span className="material-symbols-outlined text-base" aria-hidden="true">add</span>
+            <span className="hidden sm:inline">New Manual Query</span>
           </button>
         </header>
 
-        <div className="flex-1 space-y-6 overflow-y-auto p-8">
+        <div className="flex-1 space-y-6 overflow-y-auto p-4 lg:p-8">
           <section className="rounded-xl border border-slate-200/70 bg-white p-4">
             <div className="flex flex-wrap items-end gap-4">
-              <label className="min-w-[160px] text-[10px] font-bold uppercase tracking-widest text-slate-500">
+              <label className="w-full sm:w-auto sm:min-w-[160px] text-[10px] font-bold uppercase tracking-widest text-slate-500">
                 Status
                 <select
                   value={filters.status}
@@ -251,7 +253,7 @@ export default function ManualAttributed() {
                 </select>
               </label>
 
-              <label className="min-w-[180px] text-[10px] font-bold uppercase tracking-widest text-slate-500">
+              <label className="w-full sm:w-auto sm:min-w-[180px] text-[10px] font-bold uppercase tracking-widest text-slate-500">
                 Start Date
                 <input
                   type="date"
@@ -261,7 +263,7 @@ export default function ManualAttributed() {
                 />
               </label>
 
-              <label className="min-w-[180px] text-[10px] font-bold uppercase tracking-widest text-slate-500">
+              <label className="w-full sm:w-auto sm:min-w-[180px] text-[10px] font-bold uppercase tracking-widest text-slate-500">
                 End Date
                 <input
                   type="date"

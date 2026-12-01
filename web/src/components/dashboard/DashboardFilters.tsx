@@ -1,6 +1,7 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { DayPicker, type DateRange } from 'react-day-picker';
 import { getReportTypeLabel, type ReportType } from '../reports/attributionConfig';
+import { useMediaQuery } from '../../hooks/useMediaQuery';
 
 type DashboardFiltersProps = {
   clientName: string;
@@ -72,6 +73,7 @@ export function DashboardFilters({
   const reportTypeLabel = getReportTypeLabel(reportType);
   const referrerTypeId = useId();
   const [isDatePickerOpen, setIsDatePickerOpen] = useState(false);
+  const isWideScreen = useMediaQuery('(min-width: 640px)');
   const [isAdvancedDrawerOpen, setIsAdvancedDrawerOpen] = useState(false);
   const [isDurationConfigOpen, setIsDurationConfigOpen] = useState(false);
   const datePickerRef = useRef<HTMLDivElement | null>(null);
@@ -231,15 +233,15 @@ export function DashboardFilters({
   }
 
   return (
-    <section className="mb-8 rounded-xl border border-slate-200/15 bg-white p-6 shadow-sm">
-      <div className="flex flex-wrap items-end gap-6">
-        <div className="w-auto min-w-[220px] flex-none">
+    <section className="mb-6 rounded-xl border border-slate-200/15 bg-white p-4 shadow-sm sm:mb-8 sm:p-6">
+      <div className="flex flex-wrap items-end gap-4 sm:gap-6">
+        <div className="w-full flex-none sm:w-auto sm:min-w-[220px]">
           <label className="mb-2 flex h-4 items-center text-[10px] font-bold uppercase text-slate-500">Client</label>
           <div className="flex h-8 items-center rounded-md border border-slate-200 bg-slate-50 px-2.5 text-xs font-medium text-slate-800">
             {clientName || 'Unknown Client'}
           </div>
         </div>
-        <div className="w-auto min-w-[220px] flex-none">
+        <div className="w-full flex-none sm:w-auto sm:min-w-[220px]">
           <label className="mb-2 flex h-4 items-center text-[10px] font-bold uppercase text-slate-500">Date Range</label>
           <div className="relative" ref={datePickerRef}>
             <input
@@ -268,15 +270,15 @@ export function DashboardFilters({
               </span>
             </button>
             {isDatePickerOpen ? (
-              <div className="absolute left-0 top-12 z-30 rounded-xl border border-slate-200 bg-white p-3 shadow-xl">
-                <DayPicker mode="range" numberOfMonths={2} selected={dateRange} onSelect={handleDateRangeSelect} />
+              <div className="absolute left-0 top-12 z-30 max-w-[calc(100vw-2rem)] overflow-x-auto rounded-xl border border-slate-200 bg-white p-3 shadow-xl">
+                <DayPicker mode="range" numberOfMonths={isWideScreen ? 2 : 1} selected={dateRange} onSelect={handleDateRangeSelect} />
               </div>
             ) : null}
           </div>
         </div>
         {showReferrerTypeFilter ? (
           <>
-            <div className="w-52">
+            <div className="w-full sm:w-52">
               <label htmlFor={referrerTypeId} className="mb-2 flex h-4 items-center text-[10px] font-bold uppercase text-slate-500">
                 Referrer Type
               </label>
@@ -326,7 +328,7 @@ export function DashboardFilters({
           ) : null}
         <div className="ml-auto flex flex-col items-end gap-1.5">
 
-          <div className="flex items-center gap-1.5 self-end">
+          <div className="flex flex-wrap items-center justify-end gap-1.5 self-end">
             {onExport ? (
               <button
                 type="button"

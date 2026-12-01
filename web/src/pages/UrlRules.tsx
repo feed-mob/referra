@@ -162,10 +162,10 @@ export default function UrlRules() {
     <div className="relative min-h-screen overflow-x-hidden bg-[#f7f9fb] text-slate-900 antialiased">
       <AppSidebar activeItem="url-rules" ariaLabel="URL Rules Navigation" />
 
-      <main className="relative ml-64 flex min-h-screen flex-col">
+      <main className="relative min-w-0 lg:ml-64 flex min-h-screen flex-col">
         <UrlRulesHeader onCreateRule={handleOpenCreateDrawer} searchValue={search} onSearchChange={setSearch} />
 
-        <div className="flex-1 space-y-8 p-8">
+        <div className="flex-1 space-y-8 p-4 lg:p-8">
           <ClientLogicDirectory
             rows={tableRows}
             isLoading={isLoading}

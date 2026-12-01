@@ -53,12 +53,12 @@ export default function DeliveryMetricSettings() {
   return (
     <div className="flex h-screen overflow-hidden bg-[#f7f9fb] text-slate-900">
       <AppSidebar activeItem="delivery-metrics" ariaLabel="Settings Navigation" />
-      <main className="ml-64 flex flex-1 flex-col overflow-hidden">
-        <header className="flex h-16 items-center border-b border-slate-200/70 bg-white px-8">
+      <main className="min-w-0 lg:ml-64 flex flex-1 flex-col overflow-hidden">
+        <header className="flex h-16 items-center gap-3 border-b border-slate-200/70 bg-white pl-16 pr-4 lg:px-8">
           <div><p className="text-[10px] font-bold uppercase tracking-widest text-slate-500">Settings</p><h1 className="text-base font-bold">Delivery Metrics</h1></div>
         </header>
-        <div className="flex-1 overflow-y-auto p-8">
-          <section className="max-w-3xl rounded-xl border border-slate-200 bg-white p-6">
+        <div className="flex-1 overflow-y-auto p-4 lg:p-8">
+          <section className="max-w-3xl rounded-xl border border-slate-200 bg-white p-4 sm:p-6">
             <h2 className="text-sm font-bold">Click URL filters</h2>
             <p className="mt-2 text-xs text-slate-500">Configure clickUrlId, showBid and name for each filter. An empty array disables ID filtering and bid metrics.</p>
             <label htmlFor="delivery-filters" className="mt-5 block text-sm font-semibold">Filters JSON</label>

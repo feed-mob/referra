@@ -144,7 +144,7 @@ export default function UrlCreateRule() {
     <div className="relative min-h-screen overflow-x-hidden bg-[#f2f4f6] text-slate-900 antialiased">
       <AppSidebar activeItem="url-rules" ariaLabel="URL Rules Navigation" />
 
-      <main className="relative ml-64 min-h-screen px-8 py-8">
+      <main className="relative min-h-screen min-w-0 px-4 py-6 lg:ml-64 lg:px-8 lg:py-8">
         <div className="mx-auto max-w-6xl space-y-8">
           <header className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
             <div>

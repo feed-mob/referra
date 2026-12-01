@@ -28,18 +28,18 @@ export default function McpDocuments() {
     <div className="relative min-h-screen overflow-x-hidden bg-[#f7f9fb] text-slate-900 antialiased">
       <AppSidebar activeItem="mcp-docs" ariaLabel="Documents Navigation" />
 
-      <main className="relative ml-64 flex min-h-screen flex-col">
-        <header className="sticky top-0 z-40 flex h-16 items-center justify-between border-b border-slate-100 bg-white px-8">
-          <div>
-            <h1 className="text-xl font-semibold text-slate-900">MCP Documentation</h1>
-            <p className="text-xs text-slate-500">Remote MCP integration and authentication guide</p>
+      <main className="relative min-w-0 lg:ml-64 flex min-h-screen flex-col">
+        <header className="sticky top-0 z-20 flex h-16 items-center justify-between gap-3 border-b border-slate-100 bg-white pl-16 pr-4 lg:px-8">
+          <div className="min-w-0">
+            <h1 className="truncate text-lg font-semibold text-slate-900 sm:text-xl">MCP Documentation</h1>
+            <p className="truncate text-xs text-slate-500">Remote MCP integration and authentication guide</p>
           </div>
         </header>
 
-        <div className="flex-1 space-y-6 p-8">
+        <div className="flex-1 space-y-6 p-4 lg:p-8">
           <section className="rounded-xl border border-slate-200 bg-white p-5">
             <h2 className="text-sm font-semibold uppercase tracking-wider text-slate-700">MCP Endpoint</h2>
-            <p className="mt-2 rounded-md bg-slate-900 px-3 py-2 font-mono text-xs text-slate-100">{endpoint}</p>
+            <p className="mt-2 break-all rounded-md bg-slate-900 px-3 py-2 font-mono text-xs text-slate-100">{endpoint}</p>
             <p className="mt-2 text-sm text-slate-600">Request method: `POST`, JSON-RPC 2.0.</p>
           </section>
 
